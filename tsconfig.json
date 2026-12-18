@@ -10,10 +10,13 @@
     "skipLibCheck": true,
     "declaration": true,
     "emitDeclarationOnly": true,
-    "ignoreDeprecations": "5.0",
+    "ignoreDeprecations": "6.0",
+    "rootDir": "./src",
     "lib": ["es2018", "dom"],
     "moduleResolution": "bundler",
-    "esModuleInterop": true
+    "esModuleInterop": true,
+    "strict": false,
+    "types": ["jest"]
   },
   "include": ["src"],
   "exclude": ["node_modules"]
