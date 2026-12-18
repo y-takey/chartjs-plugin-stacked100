@@ -639,3 +639,48 @@ export const Story17: Story = {
     },
   },
 };
+
+export const Story18: Story = {
+  name: "18. parsing keys contain an escaped dot",
+  args: {
+    type: "bar",
+    data: {
+      labels: ["A", "B"],
+      datasets: [
+        {
+          label: "1.foo",
+          data: [
+            { category: "A", "1.foo": 10, "2.bar": 30 },
+            { category: "B", "1.foo": 20, "2.bar": 20 },
+          ],
+          stack: "s",
+          backgroundColor: COLORS.red,
+          parsing: {
+            xAxisKey: "category",
+            yAxisKey: "1\\.foo",
+          },
+        },
+        {
+          label: "2.bar",
+          data: [
+            { category: "A", "1.foo": 10, "2.bar": 30 },
+            { category: "B", "1.foo": 20, "2.bar": 20 },
+          ],
+          stack: "s",
+          backgroundColor: COLORS.blue,
+          parsing: {
+            xAxisKey: "category",
+            yAxisKey: "2\\.bar",
+          },
+        },
+      ],
+    },
+    options: {
+      plugins: {
+        stacked100: {
+          enable: true,
+        },
+      },
+    },
+  },
+};

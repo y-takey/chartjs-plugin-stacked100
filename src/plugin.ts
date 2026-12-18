@@ -6,6 +6,7 @@ import {
   ChartData,
   ParsingOptions,
 } from "chart.js";
+import { resolveObjectKey } from "chart.js/helpers";
 
 import {
   dataValue,
@@ -43,7 +44,7 @@ const getDataIndex = (
   const axis = isHorizontal ? "y" : "x";
   const parseKey = parsing && parsing[`${axis}AxisKey`];
   if (!parseKey) return srcIndex;
-  const label = data[parseKey];
+  const label = resolveObjectKey(data, parseKey);
   if (!label) return srcIndex;
   const labelIndex = labels.findIndex((l) => l === label);
 
@@ -72,7 +73,7 @@ const resolveDataIndex = (
   const axis = isHorizontal ? "y" : "x";
   const parseKey = parsing && parsing[`${axis}AxisKey`];
   if (!parseKey) return srcIndex;
-  const label = data[parseKey];
+  const label = resolveObjectKey(data, parseKey);
   if (!label) return srcIndex;
   const labelIndex = labelIndexMap.get(label);
 
@@ -94,7 +95,7 @@ const mapDataToLabelIndices = (
 
   const mapped: unknown[] = new Array(labels.length);
   for (let i = 0; i < data.length; i++) {
-    const label = (data[i] as Record<string, any>)[parseKey];
+    const label = resolveObjectKey(data[i] as Record<string, any>, parseKey);
     if (!label) {
       if (mapped[i] === undefined) mapped[i] = data[i];
       continue;

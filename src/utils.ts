@@ -1,4 +1,5 @@
 import { ParsingOptions } from "chart.js";
+import { resolveObjectKey } from "chart.js/helpers";
 import { ExtendedChartData, PluginOptions } from "./types";
 
 export const isObject = (obj: any): obj is Record<string, any> => {
@@ -17,7 +18,7 @@ export const dataValue = (
 ) => {
   if (isObject(dataPoint)) {
     const axisKey = getAxisKey(parsing, isHorizontal ? "x" : "y");
-    return dataPoint[axisKey];
+    return resolveObjectKey(dataPoint, axisKey);
   }
 
   return dataPoint;
